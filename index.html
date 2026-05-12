@@ -179,6 +179,61 @@ input[type=range].apl::-webkit-slider-thumb:active{cursor:grabbing}
 }
 @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-2px)}}
 @keyframes pulse-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+
+/* ── Mobile responsive ── */
+@media (max-width: 640px) {
+
+  /* Reduce outer padding */
+  .px-8 { padding-left: 1rem; padding-right: 1rem; }
+  .py-12 { padding-top: 2rem; padding-bottom: 2rem; }
+  .px-6 { padding-left: 1rem; padding-right: 1rem; }
+  .gap-10 { gap: 1.5rem; }
+
+  /* Hero title */
+  .text-\[58px\] { font-size: 32px; }
+
+  /* Section headers: stack vertically */
+  header.px-6.py-5 { flex-direction: column; gap: .75rem; }
+  header.px-6.py-5 > div:last-child { flex-direction: row; flex-wrap: wrap; }
+
+  /* Primer card: single column */
+  .glass.rounded-2xl.mt-6.p-5 { grid-template-columns: 1fr !important; }
+  .glass.rounded-2xl.mt-6.p-5 > div[style] { border-left: none !important; padding-left: 0 !important; border-top: .5px solid rgba(0,0,0,.1); padding-top: .75rem; }
+  .glass.rounded-2xl.mt-6.p-5 > div:first-child { border-top: none; padding-top: 0; }
+
+  /* Control rows: wrap */
+  .px-6.py-4 { flex-wrap: wrap; gap: .75rem; }
+
+  /* Segmented controls: scrollable */
+  .seg { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+
+  /* Didactic panel: single column */
+  .grid-cols-12 { grid-template-columns: 1fr !important; }
+  .col-span-7 { grid-column: 1 / -1 !important; }
+  .col-span-5 { grid-column: 1 / -1 !important; }
+
+  /* Micro cards: 2 columns still fine, keep */
+
+  /* Data strip bottom: stack */
+  .hair-t.grid.grid-cols-3 { grid-template-columns: 1fr !important; }
+  .hair-t.grid.grid-cols-3 > * + * { border-left: none !important; border-top: .5px solid rgba(0,0,0,.08); }
+
+  /* pH + Intensity sliders: single column */
+  .grid-cols-2 { grid-template-columns: 1fr !important; }
+
+  /* Nox font size */
+  .text-\[36px\] { font-size: 28px; }
+  .text-\[28px\] { font-size: 22px; }
+
+  /* Footer chips: wrap */
+  .mt-4.flex.items-center.gap-3 { flex-wrap: wrap; }
+
+  /* Stage aspect ratio: taller on mobile for better visibility */
+  [style*="aspectRatio: '16/8'"] { aspect-ratio: 4/3 !important; }
+
+  /* Chapter III pH+intensity grid */
+  .pt-4.pb-2.grid { grid-template-columns: 1fr !important; }
+}
 </style>
 </head>
 <body class="text-ink">
