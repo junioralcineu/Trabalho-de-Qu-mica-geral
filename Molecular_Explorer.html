@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Molecular Mechanism Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ── Reset (Tailwind base) ── */
+*,*::before,*::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html,body{margin:0;padding:0}
+img,svg,video,canvas{display:block;max-width:100%}
+
+/* ── Tailwind micro-subset ── */
+.relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.top-3{top:.75rem}.bottom-3{bottom:.75rem}.left-4{left:1rem}.right-4{right:1rem}
+.-top-40{top:-10rem}.-bottom-40{bottom:-10rem}.-left-40{left:-10rem}.-right-40{right:-10rem}
+.flex{display:flex}.grid{display:grid}.flex-col{flex-direction:column}
+.items-start{align-items:flex-start}.items-center{align-items:center}.items-end{align-items:flex-end}.items-baseline{align-items:baseline}
+.justify-between{justify-content:space-between}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.col-span-5{grid-column:span 5/span 5}.col-span-7{grid-column:span 7/span 7}
+.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-10{gap:2.5rem}
+.h-1{height:.25rem}.h-full{height:100%}.h-\[600px\]{height:600px}.h-\[700px\]{height:700px}
+.w-full{width:100%}.w-\[600px\]{width:600px}.w-\[700px\]{width:700px}
+.min-h-screen{min-height:100vh}
+.max-w-md{max-width:28rem}.max-w-lg{max-width:32rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-\[1280px\]{max-width:1280px}
+.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}
+.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}
+.pb-2{padding-bottom:.5rem}.pb-5{padding-bottom:1.25rem}
+.pr-5{padding-right:1.25rem}
+.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-14{margin-top:3.5rem}
+.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-10{margin-bottom:2.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.font-medium{font-weight:500}.italic{font-style:italic}.uppercase{text-transform:uppercase}
+.leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.leading-relaxed{line-height:1.625}
+.leading-\[0\.98\]{line-height:.98}.leading-\[1\.65\]{line-height:1.65}
+.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}
+.tracking-\[\.22em\]{letter-spacing:.22em}
+.text-\[9px\]{font-size:9px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[11\.5px\]{font-size:11.5px}
+.text-\[12px\]{font-size:12px}.text-\[12\.5px\]{font-size:12.5px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}
+.text-\[15px\]{font-size:15px}
+.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.text-\[36px\]{font-size:36px}.text-\[58px\]{font-size:58px}
+.text-white\/40{color:rgba(255,255,255,.4)}.text-white\/50{color:rgba(255,255,255,.5)}
+.text-white\/55{color:rgba(255,255,255,.55)}.text-white\/60{color:rgba(255,255,255,.6)}
+.text-white\/65{color:rgba(255,255,255,.65)}.text-white\/80{color:rgba(255,255,255,.8)}.text-white\/85{color:rgba(255,255,255,.85)}
+.border{border-width:1px}
+.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
+.bg-black\/5{background-color:rgba(0,0,0,.05)}
+.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}
+.pointer-events-none{pointer-events:none}
+.divide-x>*+*{border-left-width:1px}
+.divide-\[rgba\(0\,0\,0\,\.08\)\]>*+*{border-color:rgba(0,0,0,.08)}
+.text-ink{color:#1d1d1f}.text-muted{color:#6e6e73}
+.bg-paper{background-color:#f5f5f7}
+.serif{font-family:"Times New Roman",Times,serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* ── Custom component styles ── */
+html,body{background:#f5f5f7}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.hair{border:.5px solid rgba(29,29,31,.16)}
+.hair-b{border-bottom:.5px solid rgba(29,29,31,.16)}
+.hair-t{border-top:.5px solid rgba(29,29,31,.16)}
+.hair-r{border-right:.5px solid rgba(29,29,31,.16)}
+
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.55) 100%);
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+  border:.5px solid rgba(255,255,255,.6);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 0 0 .5px rgba(29,29,31,.08),
+    0 30px 60px -30px rgba(0,0,0,.20),
+    0 10px 30px -12px rgba(0,0,0,.10);
+}
+.glass-dark{
+  background:linear-gradient(180deg,rgba(20,20,22,.92) 0%,rgba(8,8,10,.92) 100%);
+  border:.5px solid rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    inset 0 0 0 .5px rgba(255,255,255,.04),
+    0 30px 60px -30px rgba(0,0,0,.5);
+}
+
+.seg{
+  display:inline-flex;padding:3px;gap:2px;
+  background:rgba(0,0,0,.04);
+  border:.5px solid rgba(0,0,0,.08);
+  border-radius:10px;
+}
+.seg button{
+  appearance:none;border:0;cursor:pointer;
+  padding:6px 12px;font-size:12px;font-weight:500;
+  color:#1d1d1f;background:transparent;border-radius:7px;
+  transition:background .18s,transform .18s,box-shadow .18s;
+  letter-spacing:.005em;
+}
+.seg button:hover:not(.on){background:rgba(255,255,255,.6)}
+.seg button.on{
+  background:#fff;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 1px 4px rgba(0,0,0,.10),0 0 0 .5px rgba(0,0,0,.04);
+}
+.seg button.on.lewis{background:linear-gradient(180deg,#fff,#f3fff7);color:#0e5a36}
+.seg button.on.bl{background:linear-gradient(180deg,#fff,#fff5ee);color:#8a3508}
+.seg button.on.arr{background:linear-gradient(180deg,#fff,#eef4ff);color:#0a4ea0}
+
+input[type=range].apl{
+  -webkit-appearance:none;appearance:none;width:100%;background:transparent;
+}
+input[type=range].apl::-webkit-slider-runnable-track{
+  height:6px;border-radius:999px;
+  background:linear-gradient(to right,rgba(0,0,0,.08),rgba(0,0,0,.16));
+}
+input[type=range].apl::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#fff 30%,#e7e7eb 70%,#d2d2d7 100%);
+  border:.5px solid rgba(0,0,0,.18);
+  box-shadow:0 1px 2px rgba(0,0,0,.20),0 4px 12px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  margin-top:-8px;cursor:grab;
+}
+input[type=range].apl::-webkit-slider-thumb:active{cursor:grabbing}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;
+  background:rgba(255,255,255,.7);
+  border:.5px solid rgba(0,0,0,.08);
+  border-radius:999px;
+  font-size:11px;font-weight:500;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(0,0,0,.04);
+  white-space:nowrap;
+}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:#1d1d1f}
+
+.ios-btn{
+  appearance:none;border:0;cursor:pointer;
+  padding:8px 14px;border-radius:10px;
+  font-size:12.5px;font-weight:600;letter-spacing:.005em;
+  background:linear-gradient(180deg,#2a2a2c 0%,#0a0a0c 100%);
+  color:#fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(0,0,0,.4),
+    0 1px 2px rgba(0,0,0,.20),0 6px 16px -6px rgba(0,0,0,.30);
+  transition:transform .15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.ios-btn:hover{transform:translateY(-.5px)}
+.ios-btn:active{transform:translateY(.5px)}
+.ios-btn.ghost{
+  background:rgba(255,255,255,.7);
+  color:#1d1d1f;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06);
+}
+
+.grain{
+  position:absolute;inset:0;pointer-events:none;
+  opacity:.35;
+  background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);
+  background-size:3px 3px;
+  mix-blend-mode:multiply;
+}
+.kicker{
+  font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6e6e73;
+}
+@keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-2px)}}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+</style>
+</head>
+<body class="text-ink">
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+/* ─── Icons ─── */
+const I = {
+  Play:     (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>,
+  Pause:    (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>,
+  Reset:    (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>,
+  Atom:     (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg>,
+  Bolt:     (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fillOpacity=".18"/></svg>,
+  Beaker:   (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 3h15"/><path d="M6 3v7L3 20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2L18 10V3"/><path d="M6 14h12"/></svg>,
+  Sparkles: (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>,
+  Info:     (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8"/><polyline points="11 12 12 12 12 16 13 16"/></svg>,
+  Sun:      (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>,
+  Book:     (p) => <svg viewBox="0 0 24 24" width={p.s||14} height={p.s||14} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>,
+};
+
+/* ─── Shared timing hook ─── */
+const { useState, useEffect, useRef } = React;
+
+function useTime(playing, speed = 1, autoReset = true) {
+  const [t, setT] = useState(0);
+  const raf = useRef(0), last = useRef(0);
+  useEffect(() => {
+    if (!playing) { last.current = 0; return; }
+    const tick = (ts) => {
+      if (!last.current) last.current = ts;
+      const dt = (ts - last.current) / 1000; last.current = ts;
+      setT((p) => {
+        let n = p + dt * 0.22 * speed;
+        if (n > 1.15) n = autoReset ? 0 : 1;
+        return n;
+      });
+      raf.current = requestAnimationFrame(tick);
+    };
+    raf.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf.current);
+  }, [playing, speed, autoReset]);
+  return [t, setT];
+}
+
+/* ─── Shared micro-components ─── */
+function MicroCard({ t, v }) {
+  return (
+    <div className="rounded-xl p-3 border" style={{ borderColor:'rgba(0,0,0,.08)', background:'rgba(255,255,255,.55)' }}>
+      <div className="kicker mb-1">{t}</div>
+      <div className="text-[12.5px] leading-snug text-ink">{v}</div>
+    </div>
+  );
+}
+function Cell({ label, value, role }) {
+  return (
+    <div className="px-5 py-4">
+      <div className="kicker mb-1">{label}</div>
+      <div className="serif text-[22px] leading-none text-ink">{value}</div>
+      <div className="text-[11px] text-muted mt-1.5">{role}</div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHAPTER I — Acid-Base Explorer
+   ═══════════════════════════════════════════════════════════ */
+function AcidBaseExplorer() {
+  const [mode, setMode] = useState('lewis');
+  const [playing, setPlaying] = useState(true);
+  const [t, setT] = useTime(playing, 1);
+  const k = Math.max(0, Math.min(1, t));
+
+  const meta = {
+    arr:   { tag:'Arrhenius · 1884',       sub:'Ionização aquosa',          accent:'#0066cc', acid:'HCl',   base:'NaOH' },
+    bl:    { tag:'Brønsted–Lowry · 1923',  sub:'Transferência protônica',   accent:'#b8420a', acid:'H₂O',   base:'NH₃'  },
+    lewis: { tag:'Lewis · 1923',           sub:'Doação de par eletrônico',  accent:'#1e7a4d', acid:'BF₃',   base:':NH₃' }
+  }[mode];
+
+  return (
+    <section className="glass rounded-3xl overflow-hidden relative">
+      <div className="grain rounded-3xl" />
+      <header className="px-6 py-5 flex items-start justify-between hair-b">
+        <div>
+          <div className="kicker flex items-center gap-2"><I.Atom s={12}/> Capítulo I · Equilíbrio Ácido-Base</div>
+          <h2 className="serif text-[28px] leading-tight mt-1 tracking-tight">Três perspectivas<br />para um fenômeno.</h2>
+          <p className="text-[12.5px] text-muted mt-2 max-w-md">
+            Compare as três definições históricas alternando o controle segmentado. Cada modelo amplia o escopo do anterior.
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <span className="chip"><span className="dot" style={{background:meta.accent}}/>{meta.tag}</span>
+          <span className="chip"><I.Sparkles s={11}/> {meta.sub}</span>
+        </div>
+      </header>
+
+      <div className="px-6 py-4 flex items-center justify-between">
+        <div className="seg">
+          <button className={`${mode==='arr'?'on arr':''}`} onClick={()=>setMode('arr')}>Arrhenius</button>
+          <button className={`${mode==='bl'?'on bl':''}`} onClick={()=>setMode('bl')}>Brønsted–Lowry</button>
+          <button className={`${mode==='lewis'?'on lewis':''}`} onClick={()=>setMode('lewis')}>Lewis</button>
+        </div>
+        <div className="flex items-center gap-2">
+          <button className="ios-btn ghost" onClick={()=>setT(0)}><I.Reset s={12}/> Reiniciar</button>
+          <button className="ios-btn" onClick={()=>setPlaying(p=>!p)}>
+            {playing ? <><I.Pause s={12}/> Pausar</> : <><I.Play s={12}/> Reproduzir</>}
+          </button>
+        </div>
+      </div>
+
+      <div className="px-6 pb-2">
+        <div className="relative rounded-2xl overflow-hidden glass-dark" style={{aspectRatio:'16/8'}}>
+          <ABSceneSVG mode={mode} k={k} />
+          <div className="absolute top-3 left-4 text-[10px] tracking-[.22em] uppercase text-white/50" style={{fontWeight:500}}>Reator · 25 °C</div>
+          <div className="absolute top-3 right-4 mono text-[10px] text-white/60">t = {(k*100).toFixed(0)}%</div>
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <div className="text-white/80 text-[11px]" style={{fontWeight:500,letterSpacing:'.025em'}}>
+              {mode==='lewis' ?
+                k<0.35 ? 'Aproximação · BF₃ e :NH₃' :
+                k<0.75 ? 'Transferência · par eletrônico N → B' :
+                'Aduto formado · F₃B–NH₃'
+              : mode==='bl' ?
+                k<0.45 ? 'NH₃ + H₂O — colisão' : 'Transferência de próton (H⁺)'
+              :
+                k<0.5 ? 'HCl em água — ionização' : 'H⁺ e Cl⁻ solvatados'
+              }
+            </div>
+            <div className="text-white/40 text-[10px] mono" style={{letterSpacing:'.05em'}}>SCRUB ↓</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pt-3 pb-5">
+        <div className="flex items-center justify-between mb-2">
+          <span className="kicker">Timeline da Reação</span>
+          <span className="mono text-[11px] text-muted">{(k*100).toFixed(1)}%</span>
+        </div>
+        <input type="range" min="0" max="1" step="0.005" value={t}
+          onChange={e=>{setPlaying(false);setT(parseFloat(e.target.value));}} className="apl"/>
+        <div className="flex justify-between mt-1 text-[9px] mono text-muted">
+          <span>0</span><span>·</span><span>·</span><span>·</span><span>·</span><span>1</span>
+        </div>
+      </div>
+
+      <div className="hair-t px-6 py-5 grid grid-cols-12 gap-5">
+        <div className="col-span-7">
+          <div className="kicker mb-2">O que está acontecendo</div>
+          <div className="serif text-[14px] leading-[1.65] text-ink">
+            {mode==='arr' && <>
+              <b>Modelo de Arrhenius (1884).</b> O químico sueco Svante Arrhenius observou que, ao se dissolverem
+              em água, certas substâncias <em>se quebram em pedaços carregados</em> — os íons. Para ele,
+              <b> ácido</b> é toda substância que, ao se dissolver na água, libera o cátion <b>H⁺</b>;
+              <b> base</b>, toda substância que libera o ânion <b>OH⁻</b>. É o modelo mais simples e funciona
+              bem em soluções aquosas, mas não consegue explicar substâncias como a amônia (NH₃), que é
+              claramente básica e não tem OH⁻ em sua fórmula.
+            </>}
+            {mode==='bl' && <>
+              <b>Modelo de Brønsted-Lowry (1923).</b> Brønsted e Lowry, trabalhando independentemente,
+              perceberam que o que <em>realmente</em> acontece em uma reação ácido-base é a
+              <b> transferência de um próton (H⁺)</b> de uma substância para outra — não importa se há
+              água ou não. Quem <b>doa</b> o próton é o ácido; quem <b>aceita</b>, a base. Assim, na reação
+              <span className="serif"> NH₃ + H₂O</span>, a água atua como ácido (doa H⁺) e a amônia, como base
+              (aceita H⁺) — algo que Arrhenius não conseguia descrever.
+            </>}
+            {mode==='lewis' && <>
+              <b>Modelo de Lewis (1923).</b> No mesmo ano, Gilbert Lewis foi ainda mais fundo: o que
+              importa não é o próton, e sim <b>o par de elétrons</b>. Para Lewis, um <b>ácido</b> é
+              qualquer espécie capaz de <em>receber</em> um par de elétrons (porque tem um orbital
+              vazio, como o boro do BF₃); a <b>base</b> é a espécie que <em>doa</em> esse par
+              (como o nitrogênio do NH₃, que tem um par solitário). O resultado é uma <b>ligação covalente
+              coordenada</b>: ambos os elétrons vêm da mesma espécie. Por isso, no painel acima, o
+              par luminoso parte do N e vai até o B — formando o aduto F₃B–NH₃.
+            </>}
+          </div>
+        </div>
+        <div className="col-span-5 grid grid-cols-2 gap-3">
+          <MicroCard t="Procure" v={
+            mode==='lewis' ? 'O brilho verde saindo do N' :
+            mode==='bl'    ? 'A bolha H⁺ atravessando' :
+                             'O bastão se quebrar em 2'
+          }/>
+          <MicroCard t="Saiba" v={
+            mode==='lewis' ? 'Lewis inclui Arrhenius e BL' :
+            mode==='bl'    ? 'Cria pares conjugados' :
+                             'Vale só em meio aquoso'
+          }/>
+        </div>
+      </div>
+
+      <div className="hair-t grid grid-cols-3 divide-x divide-[rgba(0,0,0,.08)]">
+        <Cell label="Ácido" value={meta.acid} role={
+          mode==='arr'   ? 'libera H⁺ em H₂O' :
+          mode==='bl'    ? 'doador de próton' :
+                           'aceitador de par e⁻'
+        }/>
+        <Cell label="Base" value={meta.base} role={
+          mode==='arr'   ? 'libera OH⁻ em H₂O' :
+          mode==='bl'    ? 'aceitador de próton' :
+                           'doadora de par e⁻'
+        }/>
+        <Cell label="Critério" value={
+          mode==='arr' ? 'íons em água' :
+          mode==='bl'  ? 'próton H⁺' :
+                         'par de elétrons'
+        } role="natureza da transferência"/>
+      </div>
+    </section>
+  );
+}
+
+function ABSceneSVG({ mode, k }) {
+  return (
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full">
+      <defs>
+        <radialGradient id="abBg" cx="50%" cy="40%" r="70%">
+          <stop offset="0%" stopColor="#1a1a1c"/>
+          <stop offset="100%" stopColor="#050507"/>
+        </radialGradient>
+        <radialGradient id="atomB" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff" stopOpacity=".9"/>
+          <stop offset="40%" stopColor="#f0b88f"/>
+          <stop offset="100%" stopColor="#7a3a14"/>
+        </radialGradient>
+        <radialGradient id="atomN" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff" stopOpacity=".9"/>
+          <stop offset="40%" stopColor="#a8c8ff"/>
+          <stop offset="100%" stopColor="#1f3c7f"/>
+        </radialGradient>
+        <radialGradient id="atomF" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff"/>
+          <stop offset="40%" stopColor="#d6f5e1"/>
+          <stop offset="100%" stopColor="#1c5e3a"/>
+        </radialGradient>
+        <radialGradient id="atomH" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff"/>
+          <stop offset="100%" stopColor="#bdbdc4"/>
+        </radialGradient>
+        <radialGradient id="atomCl" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff"/>
+          <stop offset="40%" stopColor="#bff0a6"/>
+          <stop offset="100%" stopColor="#1f6b1f"/>
+        </radialGradient>
+        <radialGradient id="atomO" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff"/>
+          <stop offset="40%" stopColor="#ffb1b1"/>
+          <stop offset="100%" stopColor="#6b1414"/>
+        </radialGradient>
+        <radialGradient id="epair" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#e6fff1" stopOpacity="1"/>
+          <stop offset="30%" stopColor="#5dffae" stopOpacity=".9"/>
+          <stop offset="70%" stopColor="#1e7a4d" stopOpacity=".4"/>
+          <stop offset="100%" stopColor="#1e7a4d" stopOpacity="0"/>
+        </radialGradient>
+        <filter id="abGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="abStrongGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+      </defs>
+      <rect width="800" height="400" fill="url(#abBg)"/>
+      <g stroke="rgba(255,255,255,.04)">
+        {[80,160,240,320].map(y=><line key={y} x1="0" y1={y} x2="800" y2={y}/>)}
+        {[160,320,480,640].map(x=><line key={x} x1={x} y1="0" x2={x} y2="400"/>)}
+      </g>
+      {mode==='lewis' && <LewisScene k={k}/>}
+      {mode==='bl'    && <BLScene k={k}/>}
+      {mode==='arr'   && <ArrScene k={k}/>}
+    </svg>
+  );
+}
+
+function LewisScene({ k }) {
+  const lerp = (a,b,x) => a+(b-a)*x;
+  const ap = Math.min(1, k/0.5);
+  const bx = lerp(180,320,ap), by = 200;
+  const nx = lerp(620,480,ap), ny = 200;
+  const ePhase = Math.max(0, Math.min(1,(k-0.4)/0.45));
+  const ex = lerp(nx-18, bx+18, ePhase), ey = 200;
+  const eVisible = k>0.35 && k<1;
+  const fOff = [[-30,-44],[-30,44],[-58,0]];
+  const hOff = [[26,-34],[26,34],[54,0]];
+  return (
+    <g>
+      {fOff.map((o,i)=>(
+        <g key={'f'+i}>
+          <line x1={bx} y1={by} x2={bx+o[0]} y2={by+o[1]} stroke="rgba(255,255,255,.25)" strokeWidth="1"/>
+          <circle cx={bx+o[0]} cy={by+o[1]} r="20" fill="url(#atomF)" stroke="rgba(255,255,255,.2)" strokeWidth=".5"/>
+          <text x={bx+o[0]} y={by+o[1]+5} textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="16" fontWeight="600">F</text>
+        </g>
+      ))}
+      <circle cx={bx} cy={by} r="32" fill="url(#atomB)" stroke="rgba(255,255,255,.35)"/>
+      {ePhase<1 && (
+        <g opacity={1-ePhase}>
+          <circle cx={bx} cy={by} r="44" fill="none" stroke="#fff" strokeWidth=".6" strokeDasharray="3 4"/>
+          <text x={bx} y={by-50} textAnchor="middle" fill="#ffc78a" fontSize="9" fontFamily="Inter,sans-serif" letterSpacing=".18em">ORBITAL VAZIO</text>
+        </g>
+      )}
+      <text x={bx} y={by+6} textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22" fontWeight="700">B</text>
+      {hOff.map((o,i)=>(
+        <g key={'h'+i}>
+          <line x1={nx} y1={ny} x2={nx+o[0]} y2={ny+o[1]} stroke="rgba(255,255,255,.25)" strokeWidth="1"/>
+          <circle cx={nx+o[0]} cy={ny+o[1]} r="16" fill="url(#atomH)"/>
+          <text x={nx+o[0]} y={ny+o[1]+5} textAnchor="middle" fill="#1d1d1f" fontFamily="Times New Roman,serif" fontSize="14" fontWeight="600">H</text>
+        </g>
+      ))}
+      <circle cx={nx} cy={ny} r="32" fill="url(#atomN)" stroke="rgba(255,255,255,.35)"/>
+      <text x={nx} y={ny+6} textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22" fontWeight="700">N</text>
+      {k<0.4 && (
+        <g opacity={1-Math.max(0,k-0.3)/0.1}>
+          <circle cx={nx-22} cy={ny-12} r="3" fill="#5dffae" filter="url(#abGlow)"/>
+          <circle cx={nx-22} cy={ny+12} r="3" fill="#5dffae" filter="url(#abGlow)"/>
+        </g>
+      )}
+      {eVisible && ePhase<1 && (
+        <g>
+          <circle cx={ex} cy={ey} r="40" fill="url(#epair)" filter="url(#abStrongGlow)" opacity=".8"/>
+          {[0.05,0.12,0.2].map((d,i)=>(
+            <circle key={i} cx={lerp(nx-18,ex,1-d*2)} cy={ey} r={4-i} fill="#5dffae" opacity={.6-i*.18} filter="url(#abGlow)"/>
+          ))}
+          <circle cx={ex-5} cy={ey-3} r="3.5" fill="#fff" filter="url(#abGlow)"/>
+          <circle cx={ex+5} cy={ey+3} r="3.5" fill="#fff" filter="url(#abGlow)"/>
+          <text x={ex} y={ey-26} textAnchor="middle" fill="#5dffae" fontSize="10" fontFamily="Inter,sans-serif" fontWeight="600" letterSpacing=".14em">PAR e⁻</text>
+        </g>
+      )}
+      {ePhase>=1 && (
+        <g opacity={Math.min(1,(k-0.85)/0.1)}>
+          <line x1={bx+18} y1={by} x2={nx-18} y2={ny} stroke="#5dffae" strokeWidth="2" filter="url(#abGlow)"/>
+          <line x1={bx+18} y1={by} x2={nx-18} y2={ny} stroke="#fff" strokeWidth=".8"/>
+          <text x={(bx+nx)/2} y={by-12} textAnchor="middle" fill="#5dffae" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".12em">LIGAÇÃO COORDENADA</text>
+        </g>
+      )}
+      <text x={bx} y={by+78} textAnchor="middle" fill="#ffb985" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".18em">ÁCIDO DE LEWIS</text>
+      <text x={nx} y={ny+78} textAnchor="middle" fill="#a8c8ff" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".18em">BASE DE LEWIS</text>
+      <text x="400" y="50" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22">BF<tspan fontSize="14" dy="6">3</tspan><tspan dy="-6"> + :NH</tspan><tspan fontSize="14" dy="6">3</tspan><tspan dy="-6"> ⟶ F</tspan><tspan fontSize="14" dy="6">3</tspan><tspan dy="-6">B–NH</tspan><tspan fontSize="14" dy="6">3</tspan></text>
+    </g>
+  );
+}
+
+function BLScene({ k }) {
+  const lerp = (a,b,x) => a+(b-a)*x;
+  const ap = Math.min(1,k/0.5);
+  const nx = lerp(200,290,ap), ox = lerp(600,510,ap);
+  const ePhase = Math.max(0,Math.min(1,(k-0.4)/0.45));
+  const px = lerp(ox-18, nx+18, ePhase);
+  return (
+    <g>
+      <circle cx={ox} cy="200" r="30" fill="url(#atomO)"/>
+      <text x={ox} y="206" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="20" fontWeight="700">O</text>
+      <line x1={ox} y1="200" x2={ox+34} y2="172" stroke="rgba(255,255,255,.25)"/>
+      <circle cx={ox+34} cy="172" r="14" fill="url(#atomH)"/>
+      <text x={ox+34} y="177" textAnchor="middle" fontFamily="Times New Roman,serif" fontSize="12" fontWeight="600">H</text>
+      {k<0.4 && (
+        <g opacity={1-Math.max(0,k-0.3)/0.1}>
+          <line x1={ox} y1="200" x2={ox-30} y2="220" stroke="rgba(255,255,255,.25)"/>
+          <circle cx={ox-30} cy="220" r="14" fill="url(#atomH)"/>
+          <text x={ox-30} y="225" textAnchor="middle" fontFamily="Times New Roman,serif" fontSize="12" fontWeight="600">H</text>
+        </g>
+      )}
+      <circle cx={nx} cy="200" r="30" fill="url(#atomN)"/>
+      <text x={nx} y="206" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="20" fontWeight="700">N</text>
+      {[[-26,-32],[-26,32],[-50,0]].map((o,i)=>(
+        <g key={i}>
+          <line x1={nx} y1="200" x2={nx+o[0]} y2={200+o[1]} stroke="rgba(255,255,255,.25)"/>
+          <circle cx={nx+o[0]} cy={200+o[1]} r="14" fill="url(#atomH)"/>
+          <text x={nx+o[0]} y={200+o[1]+5} textAnchor="middle" fontFamily="Times New Roman,serif" fontSize="12" fontWeight="600">H</text>
+        </g>
+      ))}
+      {k>0.35 && ePhase<1 && (
+        <g>
+          <circle cx={px} cy="200" r="22" fill="#ff9b6b" opacity=".4" filter="url(#abStrongGlow)"/>
+          <circle cx={px} cy="200" r="9" fill="url(#atomH)" filter="url(#abGlow)"/>
+          <text x={px} y="205" textAnchor="middle" fontFamily="Times New Roman,serif" fontSize="11" fontWeight="700" fill="#1d1d1f">H⁺</text>
+        </g>
+      )}
+      {ePhase>=1 && (
+        <g opacity={Math.min(1,(k-0.85)/0.1)}>
+          <text x={nx+30} y="200" textAnchor="middle" fill="#ff9b6b" fontFamily="Times New Roman,serif" fontSize="16">⊕</text>
+          <text x={ox-30} y="200" textAnchor="middle" fill="#a8c8ff" fontFamily="Times New Roman,serif" fontSize="16">⊖</text>
+        </g>
+      )}
+      <text x="400" y="50" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22">
+        NH<tspan fontSize="14" dy="6">3</tspan><tspan dy="-6"> + H</tspan><tspan fontSize="14" dy="6">2</tspan><tspan dy="-6">O ⇌ NH</tspan><tspan fontSize="14" dy="6">4</tspan><tspan dy="-6">⁺ + OH⁻</tspan>
+      </text>
+      <text x={nx} y="282" textAnchor="middle" fill="#a8c8ff" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".18em">BASE</text>
+      <text x={ox} y="282" textAnchor="middle" fill="#ffb985" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".18em">ÁCIDO</text>
+    </g>
+  );
+}
+
+function ArrScene({ k }) {
+  const lerp = (a,b,x) => a+(b-a)*x;
+  const hx = lerp(380,280,k), cx = lerp(420,540,k);
+  return (
+    <g>
+      {[[120,90],[680,110],[140,300],[660,290],[80,200],[720,200],[400,330]].map((p,i)=>(
+        <g key={i} opacity=".35">
+          <circle cx={p[0]} cy={p[1]} r="14" fill="url(#atomO)"/>
+          <circle cx={p[0]+12} cy={p[1]-10} r="6" fill="url(#atomH)"/>
+          <circle cx={p[0]-12} cy={p[1]-10} r="6" fill="url(#atomH)"/>
+        </g>
+      ))}
+      <g>
+        <circle cx={hx} cy="200" r={k>0.4?16:20} fill="url(#atomH)" filter={k>0.4?'url(#abGlow)':''}/>
+        <text x={hx} y="205" textAnchor="middle" fontFamily="Times New Roman,serif" fontSize={k>0.4?14:16} fontWeight="700" fill="#1d1d1f">
+          H{k>0.4 ? <tspan dy="-6" fontSize="10">+</tspan> : null}
+        </text>
+      </g>
+      {k<0.5 && <line x1={hx+16} y1="200" x2={cx-24} y2="200" stroke="rgba(255,255,255,.5)" strokeWidth="1.5" opacity={1-k*2}/>}
+      <g>
+        <circle cx={cx} cy="200" r="28" fill="url(#atomCl)"/>
+        <text x={cx} y="206" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="20" fontWeight="700">
+          Cl{k>0.4 ? <tspan dy="-8" fontSize="12">−</tspan> : null}
+        </text>
+      </g>
+      <text x="400" y="50" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22">
+        HCl<tspan fontSize="13" dy="4">(aq)</tspan><tspan dy="-4"> ⟶ H⁺</tspan><tspan fontSize="13" dy="4">(aq)</tspan><tspan dy="-4"> + Cl⁻</tspan><tspan fontSize="13" dy="4">(aq)</tspan>
+      </text>
+      <text x="400" y="350" textAnchor="middle" fill="rgba(255,255,255,.5)" fontFamily="Inter,sans-serif" fontSize="10" letterSpacing=".22em">SOLVENTE · H₂O</text>
+    </g>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHAPTER II — Redox Explorer
+   ═══════════════════════════════════════════════════════════ */
+function NoxCell({ label, role, value, accent }) {
+  return (
+    <div className="px-5 py-4">
+      <div className="kicker mb-1" style={{color:accent}}>{label}</div>
+      <div className="flex items-baseline gap-2">
+        <div className="serif text-[36px] leading-none" style={{letterSpacing:'-.025em',color:accent}}>{value}</div>
+        <div className="text-[11px] mono text-muted">Nox</div>
+      </div>
+      <div className="text-[11px] text-muted mt-1">{role}</div>
+    </div>
+  );
+}
+
+function RedoxExplorer() {
+  const [playing, setPlaying] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const [t, setT] = useTime(playing, speed);
+  const k = Math.max(0, Math.min(1, t));
+
+  const noxMg = k<0.3 ? 0 : k<0.75 ? +(k*4-1.2).toFixed(1) : 2;
+  const noxO  = k<0.3 ? 0 : k<0.75 ? +(-(k*4-1.2)).toFixed(1) : -2;
+  const noxMgDisplay = k<0.3 ? '0' : k>=0.75 ? '+2' : (noxMg>=0?'+':'')+noxMg.toFixed(1);
+  const noxODisplay  = k<0.3 ? '0' : k>=0.75 ? '−2' : (noxO>0?'+':'')+noxO.toFixed(1);
+  const energyReleased = +(601*Math.min(1,Math.max(0,(k-0.75)/0.25))).toFixed(0);
+
+  return (
+    <section className="glass rounded-3xl overflow-hidden relative">
+      <div className="grain rounded-3xl"/>
+      <header className="px-6 py-5 flex items-start justify-between hair-b">
+        <div>
+          <div className="kicker flex items-center gap-2"><I.Bolt s={12}/> Capítulo II · Oxidação-Redução</div>
+          <h2 className="serif text-[28px] leading-tight mt-1 tracking-tight">Combustão do<br />Magnésio.</h2>
+          <p className="text-[12.5px] text-muted mt-2 max-w-md">
+            Quatro elétrons migram do magnésio metálico para o oxigênio molecular. Arraste a linha do tempo para acompanhar a variação do Nox átomo a átomo.
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <span className="chip"><span className="dot" style={{background:'#b8420a'}}/> ΔH ≈ −601 kJ/mol</span>
+          <span className="chip"><I.Beaker s={11}/> exotérmica · luz branca</span>
+        </div>
+      </header>
+
+      <div className="px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <button className="ios-btn" onClick={()=>setPlaying(p=>!p)}>
+            {playing ? <><I.Pause s={12}/> Pausar</> : <><I.Play s={12}/> Reproduzir</>}
+          </button>
+          <button className="ios-btn ghost" onClick={()=>setT(0)}><I.Reset s={12}/> Reiniciar</button>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="kicker">Velocidade</span>
+          <div className="seg">
+            {[0.5,1,2].map(s=>(
+              <button key={s} className={speed===s?'on':''} onClick={()=>setSpeed(s)}>{s}×</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pb-2">
+        <div className="relative rounded-2xl overflow-hidden glass-dark" style={{aspectRatio:'16/8'}}>
+          <RedoxSVG k={k}/>
+          <div className="absolute top-3 left-4 text-[10px] tracking-[.22em] uppercase text-white/50" style={{fontWeight:500}}>Câmara · 1 atm</div>
+          <div className="absolute top-3 right-4 mono text-[10px] text-white/60">t = {(k*100).toFixed(0)}%</div>
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <div className="text-white/80 text-[11px]" style={{fontWeight:500,letterSpacing:'.025em'}}>
+              {k<0.30 ? 'Fase 1 · Reagentes em colisão' :
+               k<0.75 ? 'Fase 2 · Transferência de 4 e⁻ (Mg → O)' :
+                        'Fase 3 · 2 MgO formado'}
+            </div>
+            <div className="text-white/40 text-[10px] mono" style={{letterSpacing:'.05em'}}>SCRUB ↓</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pt-3 pb-5">
+        <div className="flex items-center justify-between mb-2">
+          <span className="kicker">Timeline da Reação</span>
+          <span className="mono text-[11px] text-muted">{(k*100).toFixed(1)}%</span>
+        </div>
+        <input type="range" min="0" max="1" step="0.005" value={t}
+          onChange={e=>{setPlaying(false);setT(parseFloat(e.target.value));}} className="apl"/>
+        <div className="flex justify-between mt-1 text-[9px] mono text-muted">
+          <span>colisão</span><span>·</span><span>transferência</span><span>·</span><span>produto</span>
+        </div>
+      </div>
+
+      <div className="hair-t px-6 py-5 grid grid-cols-12 gap-5">
+        <div className="col-span-7">
+          <div className="kicker mb-2">Entendendo o que você vê</div>
+          <div className="serif text-[14px] leading-[1.65] text-ink">
+            <b>O Nox (número de oxidação)</b> é um "marcador" que indica quantos elétrons um átomo
+            ganhou ou perdeu numa reação. Quando dizemos que o magnésio sai de Nox <b>0</b> para
+            <b> +2</b>, queremos dizer que cada átomo de Mg <b>perdeu dois elétrons</b>.
+            <br/><br/>
+            {k<0.30 && <><b>Agora (fase 1):</b> os reagentes ainda estão se aproximando. Os átomos de
+              magnésio são metálicos (esferas claras) e o oxigênio chega como molécula O₂ — note os
+              dois traços azuis que ligam os átomos: é a <b>ligação dupla</b> entre eles.</>}
+            {k>=0.30 && k<0.75 && <><b>Agora (fase 2):</b> partículas de luz estão saltando do magnésio
+              para o oxigênio — são os <b>elétrons sendo transferidos</b>. O Mg está se oxidando
+              (perdendo e⁻) e o O está se reduzindo (ganhando e⁻). É <em>essa luz</em> que, no
+              experimento real, queima como um flash branco intenso.</>}
+            {k>=0.75 && <><b>Agora (fase 3):</b> a transferência terminou. O Mg virou cátion Mg²⁺
+              e o O virou ânion O²⁻. Eles se atraem por força eletrostática — é a <b>ligação iônica</b>
+              do MgO sólido. A energia liberada (601 kJ por mol) é o que produz luz e calor.</>}
+          </div>
+        </div>
+        <div className="col-span-5 grid grid-cols-2 gap-3">
+          <MicroCard t="Mnemônico" v="OIL RIG — Oxidation Is Loss, Reduction Is Gain"/>
+          <MicroCard t="Curiosidade" v="A luz branca da queima foi usada em flashes de fotografia até os anos 1960"/>
+        </div>
+      </div>
+
+      <div className="hair-t grid grid-cols-3 divide-x divide-[rgba(0,0,0,.08)]">
+        <NoxCell label="Magnésio · Mg" role="Agente redutor" value={noxMgDisplay} accent="#b8420a"/>
+        <NoxCell label="Oxigênio · O"  role="Agente oxidante" value={noxODisplay} accent="#0066cc"/>
+        <div className="px-5 py-4">
+          <div className="kicker mb-1">Energia liberada</div>
+          <div className="serif text-[22px] leading-none text-ink mono">
+            {energyReleased} <span className="text-[12px] text-muted">kJ/mol</span>
+          </div>
+          <div className="h-1 mt-2 rounded-full bg-black/5 overflow-hidden">
+            <div style={{width:`${energyReleased/601*100}%`,background:'linear-gradient(90deg,#b8420a,#ffb985)'}} className="h-full"/>
+          </div>
+          <div className="text-[11px] text-muted mt-1.5">progresso da reação exotérmica</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RedoxSVG({ k }) {
+  const lerp = (a,b,x) => a+(b-a)*x;
+  const ap = Math.min(1, k/0.35);
+  const mg1 = [lerp(120,250,ap), lerp(140,150,ap)];
+  const mg2 = [lerp(120,250,ap), lerp(260,250,ap)];
+  const o1  = [lerp(680,520,ap), lerp(140,150,ap)];
+  const o2  = [lerp(680,520,ap), lerp(260,250,ap)];
+  const phase = Math.max(0, Math.min(1,(k-0.32)/0.55));
+  const tracks = [
+    {from:mg1, to:o1, offset:0.00, color:'#ffd070'},
+    {from:mg1, to:o1, offset:0.18, color:'#ffaa3a'},
+    {from:mg2, to:o2, offset:0.07, color:'#ffd070'},
+    {from:mg2, to:o2, offset:0.25, color:'#ffaa3a'},
+  ];
+  const settled = k>0.85;
+  return (
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full">
+      <defs>
+        <radialGradient id="rxBg" cx="50%" cy="40%" r="80%">
+          <stop offset="0%" stopColor={k>0.7?'#3a1a08':'#1a1a1c'}/>
+          <stop offset="100%" stopColor="#050507"/>
+        </radialGradient>
+        <radialGradient id="atomMg" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff"/>
+          <stop offset="50%" stopColor="#e6dec0"/>
+          <stop offset="100%" stopColor="#7a6a3a"/>
+        </radialGradient>
+        <radialGradient id="atomO2" cx="35%" cy="35%">
+          <stop offset="0%" stopColor="#fff"/>
+          <stop offset="50%" stopColor="#a8d8ff"/>
+          <stop offset="100%" stopColor="#1a4a85"/>
+        </radialGradient>
+        <radialGradient id="rxFlame" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff" stopOpacity=".9"/>
+          <stop offset="30%" stopColor="#ffd070" stopOpacity=".6"/>
+          <stop offset="70%" stopColor="#b8420a" stopOpacity=".2"/>
+          <stop offset="100%" stopColor="#b8420a" stopOpacity="0"/>
+        </radialGradient>
+        <filter id="rxGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="rxBig" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="14"/>
+        </filter>
+      </defs>
+      <rect width="800" height="400" fill="url(#rxBg)"/>
+      <g stroke="rgba(255,255,255,.04)">
+        {[100,200,300].map(y=><line key={y} x1="0" y1={y} x2="800" y2={y}/>)}
+      </g>
+      {k>0.5 && (
+        <circle cx="400" cy="200" r={lerp(60,260,Math.min(1,(k-0.5)/0.5))}
+          fill="url(#rxFlame)" filter="url(#rxBig)" opacity={Math.min(1,(k-0.5)/0.3)}/>
+      )}
+      {k<0.4 && (
+        <g opacity={1-Math.min(1,k/0.4)}>
+          <line x1={o1[0]} y1={o1[1]+22} x2={o2[0]} y2={o2[1]-22} stroke="#a8d8ff" strokeWidth="1.5"/>
+          <line x1={o1[0]+4} y1={o1[1]+22} x2={o2[0]+4} y2={o2[1]-22} stroke="#a8d8ff" strokeWidth="1.5"/>
+        </g>
+      )}
+      {[mg1,mg2].map((p,i)=>(
+        <g key={'mg'+i}>
+          <circle cx={p[0]} cy={p[1]} r="34" fill="url(#atomMg)" stroke="rgba(255,255,255,.3)"/>
+          <text x={p[0]} y={p[1]+7} textAnchor="middle" fill="#1d1d1f" fontFamily="Times New Roman,serif" fontSize="22" fontWeight="700">Mg</text>
+          {k>0.75 && (
+            <text x={p[0]+22} y={p[1]-22} fill="#ffb985" fontFamily="Times New Roman,serif" fontSize="16" fontWeight="700" opacity={Math.min(1,(k-0.75)/0.1)}>2+</text>
+          )}
+        </g>
+      ))}
+      {[o1,o2].map((p,i)=>(
+        <g key={'o'+i}>
+          <circle cx={p[0]} cy={p[1]} r="30" fill="url(#atomO2)" stroke="rgba(255,255,255,.3)"/>
+          <text x={p[0]} y={p[1]+7} textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22" fontWeight="700">O</text>
+          {k>0.75 && (
+            <text x={p[0]-22} y={p[1]-22} fill="#a8c8ff" fontFamily="Times New Roman,serif" fontSize="16" fontWeight="700" opacity={Math.min(1,(k-0.75)/0.1)}>2−</text>
+          )}
+        </g>
+      ))}
+      {tracks.map((tr,i)=>(
+        [0,1,2].map(j=>{
+          const local = (phase*3 - tr.offset - j*0.18) % 1.2;
+          if(local<=0 || local>=1) return null;
+          const x = lerp(tr.from[0], tr.to[0], local);
+          const y = lerp(tr.from[1], tr.to[1], local) - Math.sin(local*Math.PI)*30;
+          const size = 4 - j*0.7;
+          return (
+            <g key={`${i}-${j}`}>
+              <circle cx={x} cy={y} r={size*3} fill={tr.color} opacity=".35" filter="url(#rxBig)"/>
+              <circle cx={x} cy={y} r={size} fill="#fff" filter="url(#rxGlow)"/>
+            </g>
+          );
+        })
+      ))}
+      {settled && (
+        <g opacity={Math.min(1,(k-0.85)/0.1)}>
+          <line x1={mg1[0]+30} y1={mg1[1]} x2={o1[0]-26} y2={o1[1]} stroke="#fff" strokeWidth="1.5"/>
+          <line x1={mg2[0]+30} y1={mg2[1]} x2={o2[0]-26} y2={o2[1]} stroke="#fff" strokeWidth="1.5"/>
+        </g>
+      )}
+      <text x="400" y="50" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="22">
+        2 Mg<tspan fontSize="13" dy="4">(s)</tspan><tspan dy="-4"> + O</tspan><tspan fontSize="13" dy="6">2</tspan><tspan fontSize="13" dy="-2">(g)</tspan><tspan fontSize="22" dy="-2"> ⟶ 2 MgO</tspan><tspan fontSize="13" dy="4">(s)</tspan>
+      </text>
+      <text x="180" y="370" textAnchor="middle" fill="#ffb985" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".18em">AGENTE REDUTOR</text>
+      <text x="620" y="370" textAnchor="middle" fill="#a8c8ff" fontFamily="Inter,sans-serif" fontSize="10" fontWeight="600" letterSpacing=".18em">AGENTE OXIDANTE</text>
+      <g transform="translate(370,310)">
+        <rect x="0" y="0" width="60" height="22" rx="11" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.15)" strokeWidth=".5"/>
+        <text x="30" y="15" textAnchor="middle" fill="#ffd070" fontFamily="JetBrains Mono,monospace" fontSize="11" fontWeight="600">4 e⁻</text>
+      </g>
+    </svg>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHAPTER III — Photoinitiation Explorer
+   ═══════════════════════════════════════════════════════════ */
+function ReadCell({ label, role, value, unit, accent }) {
+  return (
+    <div className="px-5 py-4">
+      <div className="kicker mb-1" style={{color:accent}}>{label}</div>
+      <div className="flex items-baseline gap-2">
+        <div className="serif text-[36px] leading-none" style={{letterSpacing:'-.025em',color:accent}}>{value}</div>
+        <div className="text-[11px] mono text-muted">{unit}</div>
+      </div>
+      <div className="text-[11px] text-muted mt-1">{role}</div>
+    </div>
+  );
+}
+
+function RateCurve({ pKaAmine, pKaDye, pH, medium }) {
+  const boost = medium==='micelle' ? 2.4 : 1.0;
+  const pts = [];
+  let maxY = 0;
+  for(let x=3; x<=12.001; x+=0.1) {
+    const fA = 1/(1+Math.pow(10,pKaAmine-x));
+    const fD = 1/(1+Math.pow(10,x-pKaDye));
+    const y  = fA*fD*boost;
+    if(y>maxY) maxY=y;
+    pts.push({x, y});
+  }
+  const w=820, h=80, pad=8;
+  const xMap = x => pad + ((x-3)/9)*(w-2*pad);
+  const yMax = Math.max(maxY, 0.05);
+  const yMap = y => h-pad-(y/yMax)*(h-2*pad);
+  const d = pts.map((p,i)=>(i===0?'M':'L')+xMap(p.x)+','+yMap(p.y)).join(' ');
+  const curArea = (1/(1+Math.pow(10,pKaAmine-pH)))*(1/(1+Math.pow(10,pH-pKaDye)))*boost;
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-1">
+        <span className="kicker">Rp em função do pH · simulação cinética</span>
+        <span className="mono text-[10px] text-muted">pico ≈ pH {((pKaAmine+pKaDye)/2).toFixed(1)}</span>
+      </div>
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{width:'100%',height:'68px'}}>
+        <defs>
+          <linearGradient id="curveFill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#7d3eb3" stopOpacity=".35"/>
+            <stop offset="100%" stopColor="#7d3eb3" stopOpacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d={`${d} L ${xMap(12)},${h-pad} L ${xMap(3)},${h-pad} Z`} fill="url(#curveFill)"/>
+        <path d={d} fill="none" stroke="#7d3eb3" strokeWidth="1.5"/>
+        {[3,5,7,9,11].map(t=>(
+          <g key={t}>
+            <line x1={xMap(t)} y1={h-pad} x2={xMap(t)} y2={h-pad+3} stroke="#999" strokeWidth=".7"/>
+            <text x={xMap(t)} y={h-pad+12} textAnchor="middle" fontSize="8" fontFamily="JetBrains Mono,monospace" fill="#6e6e73">{t}</text>
+          </g>
+        ))}
+        <line x1={xMap(pH)} y1={pad-2} x2={xMap(pH)} y2={h-pad} stroke="#1d1d1f" strokeDasharray="2 2" strokeWidth=".7"/>
+        <circle cx={xMap(pH)} cy={yMap(curArea)} r="4" fill="#1d1d1f" stroke="#fff" strokeWidth="1.5"/>
+      </svg>
+    </div>
+  );
+}
+
+function initSys() {
+  const dyes=[],amines=[],mma=[];
+  for(let i=0;i<6;i++)  dyes.push({id:'d'+i, x:120+Math.random()*560, y:60+Math.random()*220, state:'TH'});
+  for(let i=0;i<10;i++) amines.push({id:'a'+i, x:80+Math.random()*640, y:50+Math.random()*240, state:'neutral'});
+  for(let i=0;i<22;i++) mma.push({id:'m'+i, x:60+Math.random()*680, y:40+Math.random()*260, vx:(Math.random()-.5)*12, vy:(Math.random()-.5)*8, consumed:false});
+  return {dyes, amines, mma, electrons:[], protons:[], chains:[]};
+}
+
+function spawnEvent(s) {
+  if(!s.dyes.length || !s.amines.length) return s;
+  const d = s.dyes[Math.floor(Math.random()*s.dyes.length)];
+  let near=s.amines[0], best=1e9;
+  for(const a of s.amines){ const dx=a.x-d.x,dy=a.y-d.y,r2=dx*dx+dy*dy; if(r2<best){best=r2;near=a;} }
+  const electrons = [...s.electrons, {
+    id:'e'+Math.random(), fromX:near.x, fromY:near.y,
+    toX:d.x, toY:d.y, t:0, dyeId:d.id, amineId:near.id, done:false
+  }];
+  return {...s, electrons};
+}
+
+function stepSys(s, dt) {
+  let mma = s.mma.map(m=>{
+    if(m.consumed) return m;
+    let x=m.x+m.vx*dt, y=m.y+m.vy*dt;
+    if(x<30||x>770){m={...m,vx:-m.vx}; x=Math.max(30,Math.min(770,x));}
+    if(y<20||y>290){m={...m,vy:-m.vy}; y=Math.max(20,Math.min(290,y));}
+    return {...m,x,y};
+  });
+  const electrons=[];
+  let dyes=s.dyes.map(x=>({...x}));
+  let amines=s.amines.map(x=>({...x}));
+  let protons=[...s.protons];
+  let chains=s.chains.map(c=>({...c}));
+  for(const e of s.electrons){
+    const t=e.t+dt*1.6;
+    if(t<1){
+      electrons.push({...e,t});
+    } else if(!e.done){
+      const di=dyes.findIndex(x=>x.id===e.dyeId);
+      if(di>=0) dyes[di]={...dyes[di],state:'TH_rad'};
+      const ai=amines.findIndex(x=>x.id===e.amineId);
+      if(ai>=0){
+        amines[ai]={...amines[ai],state:'amino_rad'};
+        protons.push({id:'p'+Math.random(),x:amines[ai].x,y:amines[ai].y,vx:(Math.random()-.5)*60,vy:-60-Math.random()*40,life:0});
+        chains.push({id:'c'+Math.random(),x:amines[ai].x,y:amines[ai].y,units:1,path:[{x:amines[ai].x,y:amines[ai].y}],tNext:0,alive:true});
+      }
+    }
+  }
+  const newProtons=[];
+  for(const p of protons){
+    const np={...p,life:p.life+dt,x:p.x+p.vx*dt,y:p.y+p.vy*dt+(8*dt),vy:p.vy+8*dt};
+    if(np.life<1.6&&np.y>-10&&np.y<320) newProtons.push(np);
+  }
+  const grownChains=[];
+  for(const c of chains){
+    const nc={...c,tNext:c.tNext+dt};
+    if(nc.alive&&nc.tNext>0.18&&nc.units<14){
+      nc.tNext=0;
+      let nearest=-1,best=140*140;
+      for(let i=0;i<mma.length;i++){
+        if(mma[i].consumed) continue;
+        const dx=mma[i].x-nc.x,dy=mma[i].y-nc.y,r2=dx*dx+dy*dy;
+        if(r2<best){best=r2;nearest=i;}
+      }
+      if(nearest>=0){
+        mma[nearest]={...mma[nearest],consumed:true};
+        nc.x=mma[nearest].x; nc.y=mma[nearest].y;
+        nc.units+=1;
+        nc.path=[...nc.path,{x:nc.x,y:nc.y}].slice(-14);
+      } else { nc.alive=false; }
+    }
+    grownChains.push(nc);
+  }
+  const aliveMMA=mma.filter(m=>!m.consumed).length;
+  if(aliveMMA<6){
+    for(let i=0;i<mma.length;i++){
+      if(mma[i].consumed){
+        mma[i]={...mma[i],consumed:false,x:60+Math.random()*680,y:40+Math.random()*260,vx:(Math.random()-.5)*12,vy:(Math.random()-.5)*8};
+      }
+    }
+  }
+  dyes=dyes.map(d=>d.state==='TH_rad'?{...d,state:'TH'}:d);
+  amines=amines.map(a=>a.state==='amino_rad'?{...a,state:'neutral'}:a);
+  const finalChains=grownChains.filter(c=>c.units<60).slice(-12);
+  return {dyes,amines,mma,electrons,protons:newProtons,chains:finalChains};
+}
+
+function PolymStage({ sys, medium, pH, amine }) {
+  return (
+    <svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full">
+      <defs>
+        <radialGradient id="bg-aq" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stopColor="#152035"/>
+          <stop offset="60%" stopColor="#0a1020"/>
+          <stop offset="100%" stopColor="#05070d"/>
+        </radialGradient>
+        <radialGradient id="dyeG" cx="40%" cy="40%">
+          <stop offset="0%" stopColor="#d9a8ff"/>
+          <stop offset="55%" stopColor="#7d3eb3"/>
+          <stop offset="100%" stopColor="#2f0d50"/>
+        </radialGradient>
+        <radialGradient id="dyeExG" cx="40%" cy="40%">
+          <stop offset="0%" stopColor="#ffffff"/>
+          <stop offset="40%" stopColor="#e6b8ff"/>
+          <stop offset="100%" stopColor="#7d3eb3"/>
+        </radialGradient>
+        <radialGradient id="amG" cx="40%" cy="40%">
+          <stop offset="0%" stopColor="#b8f5c9"/>
+          <stop offset="60%" stopColor="#3a9b5c"/>
+          <stop offset="100%" stopColor="#0a3a1f"/>
+        </radialGradient>
+        <radialGradient id="mmaG" cx="40%" cy="40%">
+          <stop offset="0%" stopColor="#bce5ff"/>
+          <stop offset="60%" stopColor="#5fa8e0"/>
+          <stop offset="100%" stopColor="#0e3050"/>
+        </radialGradient>
+        <radialGradient id="micG" cx="50%" cy="50%">
+          <stop offset="0%" stopColor="rgba(255,255,255,.05)"/>
+          <stop offset="80%" stopColor="rgba(255,255,255,.02)"/>
+          <stop offset="100%" stopColor="rgba(255,255,255,0)"/>
+        </radialGradient>
+        <filter id="pmGl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="pmBigGl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <rect width="800" height="360" fill="url(#bg-aq)"/>
+      {medium==='micelle' && [{x:220,y:180},{x:560,y:160}].map((m,i)=>(
+        <g key={i}>
+          <circle cx={m.x} cy={m.y} r="110" fill="url(#micG)" stroke="rgba(255,200,80,.20)" strokeDasharray="3 5" strokeWidth=".7"/>
+          <circle cx={m.x} cy={m.y} r="92"  fill="none" stroke="rgba(255,200,80,.08)" strokeWidth=".6"/>
+          {Array.from({length:28}).map((_,k)=>{
+            const a=(k/28)*Math.PI*2;
+            return <g key={k}>
+              <line x1={m.x+Math.cos(a)*92} y1={m.y+Math.sin(a)*92} x2={m.x+Math.cos(a)*110} y2={m.y+Math.sin(a)*110} stroke="rgba(255,220,140,.35)" strokeWidth=".8"/>
+              <circle cx={m.x+Math.cos(a)*110} cy={m.y+Math.sin(a)*110} r="2.2" fill="#ffcc55"/>
+            </g>;
+          })}
+          <text x={m.x} y={m.y-118} textAnchor="middle" fill="rgba(255,220,140,.55)" fontFamily="JetBrains Mono,monospace" fontSize="9" letterSpacing="2">SDS</text>
+        </g>
+      ))}
+      {sys.mma.filter(m=>!m.consumed).map(m=>(
+        <g key={m.id}>
+          <circle cx={m.x} cy={m.y} r="8" fill="url(#mmaG)" opacity=".9"/>
+          <text x={m.x} y={m.y+3} textAnchor="middle" fill="#fff" fontSize="7" fontFamily="Times New Roman,serif" fontWeight="700">MMA</text>
+        </g>
+      ))}
+      {sys.amines.map(a=>{
+        const protonated = (1/(1+Math.pow(10,(amine==='TEA'?10.7:7.8)-pH)))<0.5;
+        const label = protonated ? 'R₃NH⁺' : 'R₃N';
+        const isRad = a.state==='amino_rad';
+        return (
+          <g key={a.id}>
+            <circle cx={a.x} cy={a.y} r="13" fill="url(#amG)" opacity={isRad?1:0.85}/>
+            {isRad && <circle cx={a.x} cy={a.y} r="20" fill="#3a9b5c" opacity=".25" filter="url(#pmBigGl)"/>}
+            <text x={a.x} y={a.y+3} textAnchor="middle" fill="#fff" fontSize="9" fontFamily="Times New Roman,serif" fontWeight="700">{isRad?'R₂N–C•':label}</text>
+          </g>
+        );
+      })}
+      {sys.dyes.map(d=>{
+        const excited = d.state==='TH_rad';
+        return (
+          <g key={d.id}>
+            {excited && <circle cx={d.x} cy={d.y} r="28" fill="#d9a8ff" opacity=".35" filter="url(#pmBigGl)"/>}
+            <circle cx={d.x} cy={d.y} r="15" fill={excited?'url(#dyeExG)':'url(#dyeG)'} stroke="rgba(255,255,255,.4)" strokeWidth=".6"/>
+            <text x={d.x} y={d.y+3.5} textAnchor="middle" fill="#fff" fontSize="10" fontFamily="Times New Roman,serif" fontWeight="700">
+              {excited?'Th•⁻':'Th⁺'}
+            </text>
+          </g>
+        );
+      })}
+      {sys.electrons.map(e=>{
+        const t=Math.min(1,e.t);
+        const x=e.fromX+(e.toX-e.fromX)*t;
+        const y=e.fromY+(e.toY-e.fromY)*t-Math.sin(t*Math.PI)*30;
+        return (
+          <g key={e.id}>
+            <circle cx={x} cy={y} r="10" fill="#7fc6ff" opacity=".4" filter="url(#pmBigGl)"/>
+            <circle cx={x} cy={y} r="5"  fill="#e6f4ff" stroke="#fff" strokeWidth=".6"/>
+            <text x={x} y={y+2.5} textAnchor="middle" fill="#08111f" fontSize="8" fontFamily="Times New Roman,serif" fontWeight="700">e⁻</text>
+          </g>
+        );
+      })}
+      {sys.protons.map(p=>{
+        const fade=Math.max(0,1-p.life/1.6);
+        return (
+          <g key={p.id} opacity={fade}>
+            <circle cx={p.x} cy={p.y} r="8"   fill="#ffcb6b" opacity=".35" filter="url(#pmGl)"/>
+            <circle cx={p.x} cy={p.y} r="4.5" fill="#fff" stroke="#ffcb6b" strokeWidth=".8"/>
+            <text x={p.x} y={p.y+2} textAnchor="middle" fill="#8a5a00" fontSize="7" fontFamily="Times New Roman,serif" fontWeight="700">H⁺</text>
+          </g>
+        );
+      })}
+      {sys.chains.map(c=>{
+        const d=c.path.map((p,i)=>(i===0?'M':'L')+p.x+','+p.y).join(' ');
+        return (
+          <g key={c.id}>
+            <path d={d} fill="none" stroke="rgba(200,210,225,.45)" strokeWidth="2" strokeLinecap="round"/>
+            {c.path.map((p,i)=>(
+              <circle key={i} cx={p.x} cy={p.y} r="3.2" fill="#cfd6e3" stroke="#444" strokeWidth=".5"/>
+            ))}
+            <text x={c.path[c.path.length-1].x+8} y={c.path[c.path.length-1].y-8}
+              fill="rgba(207,214,227,.85)" fontSize="9" fontFamily="JetBrains Mono,monospace">n={c.units}</text>
+          </g>
+        );
+      })}
+      <text x="400" y="26" textAnchor="middle" fill="#fff" fontFamily="Times New Roman,serif" fontSize="15">
+        Th* + R₃N <tspan fontSize="13">⟶</tspan> Th•⁻ + R₃N•⁺ <tspan fontSize="13">⟶</tspan> R₂N–C•(H)R + H⁺
+      </text>
+      <text x="400" y="44" textAnchor="middle" fill="rgba(255,255,255,.55)" fontFamily="Times New Roman,serif" fontSize="11" fontStyle="italic">
+        redox (transferência e⁻) · ácido-base (perda de H⁺) · iniciação radicalar do MMA
+      </text>
+    </svg>
+  );
+}
+
+function PhotocatalysisExplorer() {
+  const [pH,        setPH]        = useState(8.5);
+  const [amine,     setAmine]     = useState('TEA');
+  const [medium,    setMedium]    = useState('homo');
+  const [intensity, setIntensity] = useState(0.7);
+  const [running,   setRunning]   = useState(true);
+  const [showNote,  setShowNote]  = useState(false);
+  const pKaAmine = amine==='TEA' ? 10.7 : 7.8;
+  const pKaDye   = 11.0;
+  const fAmine   = 1/(1+Math.pow(10,pKaAmine-pH));
+  const fDye     = 1/(1+Math.pow(10,pH-pKaDye));
+  const microBoost = medium==='micelle' ? 2.4 : 1.0;
+  const Rp = fAmine*fDye*intensity*microBoost;
+  const [sys, setSys] = useState(()=>initSys());
+  const lastEvt = useRef(0);
+  const tRef    = useRef(0);
+
+  useEffect(()=>{
+    if(!running) return;
+    let raf, last=performance.now();
+    function tick(now){
+      const dt=Math.min(50,now-last)/1000; last=now;
+      tRef.current+=dt;
+      const eventsPerSec=Rp*4.5;
+      if(eventsPerSec>0.05 && (tRef.current-lastEvt.current)>(1/eventsPerSec)){
+        lastEvt.current=tRef.current;
+        setSys(s=>spawnEvent(s));
+      }
+      setSys(s=>stepSys(s,dt));
+      raf=requestAnimationFrame(tick);
+    }
+    raf=requestAnimationFrame(tick);
+    return ()=>cancelAnimationFrame(raf);
+  },[running,Rp,medium]);
+
+  function pulse(){ setSys(s=>spawnEvent(s)); }
+  function reset(){ setSys(initSys()); }
+
+  const conversion = Math.min(99, sys.chains.reduce((a,c)=>a+c.units,0)*0.6);
+  const meanDP     = sys.chains.length ? sys.chains.reduce((a,c)=>a+c.units,0)/sys.chains.length : 0;
+  const Mn         = Math.round(meanDP*100.12);
+
+  return (
+    <section className="glass rounded-3xl overflow-hidden relative">
+      <div className="grain rounded-3xl"/>
+      <header className="px-6 py-5 flex items-start justify-between hair-b">
+        <div>
+          <div className="kicker flex items-center gap-2"><I.Sparkles s={12}/> Capítulo III · Fotoiniciação por par redox</div>
+          <h2 className="serif text-[28px] leading-tight mt-1 tracking-tight">
+            Tionina, <em className="italic">amina</em> &amp; a primeira ligação do polímero.
+          </h2>
+          <p className="text-[12.5px] text-muted mt-2 max-w-lg">
+            O estado excitado da tionina (Th*) <b>oxida</b> uma amina — uma etapa
+            de óxido-redução. O cátion-radical resultante perde um próton numa
+            etapa <b>ácido-base</b>, gerando o α-aminoradical que inicia a
+            polimerização do metacrilato de metila (MMA).
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <span className="chip"><span className="dot" style={{background:'#7d3eb3'}}/> hν · 590 nm · luz visível</span>
+          <span className="chip"><I.Beaker s={11}/> Meio aquoso · 298 K</span>
+        </div>
+      </header>
+
+      <div className="px-6 py-4 flex items-center justify-between" style={{flexWrap:'wrap',gap:'14px'}}>
+        <div className="flex items-center gap-2">
+          <button className="ios-btn" onClick={pulse}><I.Sparkles s={12}/> Pulsar luz (hν)</button>
+          <button className="ios-btn ghost" onClick={()=>setRunning(r=>!r)}>
+            {running ? <><I.Pause s={12}/> Pausar</> : <><I.Play s={12}/> Reproduzir</>}
+          </button>
+          <button className="ios-btn ghost" onClick={reset}><I.Reset s={12}/> Reiniciar</button>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span className="kicker">Amina</span>
+            <div className="seg">
+              {[{id:'TEA',l:'TEA (pKa 10,7)'},{id:'TEOA',l:'TEOA (pKa 7,8)'}].map(s=>(
+                <button key={s.id} className={amine===s.id?'on':''} onClick={()=>setAmine(s.id)}>{s.l}</button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="kicker">Meio</span>
+            <div className="seg">
+              {[{id:'homo',l:'Homogêneo'},{id:'micelle',l:'Micelar · SDS'}].map(s=>(
+                <button key={s.id} className={medium===s.id?'on':''} onClick={()=>setMedium(s.id)}>{s.l}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pb-2">
+        <div className="relative rounded-2xl overflow-hidden glass-dark" style={{aspectRatio:'16/8'}}>
+          <PolymStage sys={sys} medium={medium} pH={pH} amine={amine}/>
+          <div className="absolute top-3 left-4 text-[10px] tracking-[.22em] uppercase text-white/55" style={{fontWeight:500}}>
+            {medium==='homo' ? 'Solução aquosa · MMA · amina · Th⁺' : 'Pseudofase micelar · SDS · 8 mM'}
+          </div>
+          <div className="absolute top-3 right-4 mono text-[10px] text-white/65">
+            pH {pH.toFixed(1)} · f(R₃N) = {(fAmine*100).toFixed(0)}% · f(TH⁺) = {(fDye*100).toFixed(0)}%
+          </div>
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <div className="text-white/85 text-[11px]" style={{fontWeight:500,letterSpacing:'.025em'}}>
+              {Rp<0.05  ? 'Iniciação inibida · amina protonada ou corante inativo'
+              :Rp<0.25  ? 'Iniciação lenta · poucos pares Th*/amina produtivos'
+              :Rp<0.55  ? 'Regime cinético típico · Rp moderada'
+              :           'Iniciação rápida · próximo do ótimo cinético'}
+            </div>
+            <div className="text-white/45 text-[10px] mono" style={{letterSpacing:'.05em'}}>PMMA · (C₅H₈O₂)ₙ</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pt-4 pb-2 grid grid-cols-2 gap-6">
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <span className="kicker">pH do meio</span>
+            <span className="mono text-[11px] text-muted">{pH.toFixed(2)}</span>
+          </div>
+          <input type="range" min="3" max="12" step="0.1" value={pH}
+            onChange={e=>setPH(parseFloat(e.target.value))} className="apl"/>
+          <div className="flex justify-between mt-1 text-[9px] mono text-muted">
+            <span>3 · ácido</span><span>7 · neutro</span><span>12 · alcalino</span>
+          </div>
+        </div>
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <span className="kicker">Intensidade da luz (hν)</span>
+            <span className="mono text-[11px] text-muted">{(intensity*100).toFixed(0)}%</span>
+          </div>
+          <input type="range" min="0" max="1" step="0.01" value={intensity}
+            onChange={e=>setIntensity(parseFloat(e.target.value))} className="apl"/>
+          <div className="flex justify-between mt-1 text-[9px] mono text-muted">
+            <span>escuro</span><span>·</span><span>lâmpada</span><span>·</span><span>solar pleno</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pt-2 pb-5">
+        <RateCurve pKaAmine={pKaAmine} pKaDye={pKaDye} pH={pH} medium={medium}/>
+      </div>
+
+      <div className="hair-t px-6 py-5 grid grid-cols-12 gap-5">
+        <div className="col-span-7">
+          <div className="kicker mb-2">Por dentro do mecanismo</div>
+          <div className="serif text-[14px] leading-[1.65] text-ink">
+            <b>(1) Excitação · fotofísica.</b> A tionina (Th⁺, corante tiazínico)
+            absorve um fóton no visível e passa ao estado excitado tripleto Th*.
+            <br/><br/>
+            <b style={{color:'#7d3eb3'}}>(2) Etapa redox · transferência de elétron.</b>{" "}
+            <span style={{color:'#7d3eb3'}}>Th* + R₃N → Th•⁻ + R₃N•⁺</span>. O par
+            excitado é o oxidante; a amina é o redutor — esta é a transferência
+            eletrônica que conecta luz e química.
+            <br/><br/>
+            <b style={{color:'#0a7d9d'}}>(3) Etapa ácido-base · desprotonação do cátion-radical.</b>{" "}
+            <span style={{color:'#0a7d9d'}}>R₃N•⁺ → R₂N–C•(H)R + H⁺</span>. O
+            cátion-radical é um ácido extremamente forte (pKa ≪ 0) e libera o
+            próton α-carbono em microssegundos, formando o α-aminoradical
+            neutro — esta é a espécie que efetivamente inicia o polímero.
+            <br/><br/>
+            <b>(4) Iniciação e propagação.</b> R₂N–C•(H)R + n·CH₂=C(CH₃)CO₂CH₃ ⟶
+            PMMA. A cadeia cresce enquanto houver monômero e o oxigênio dissolvido
+            não interceptar o radical.
+          </div>
+        </div>
+        <div className="col-span-5 grid grid-cols-2 gap-3">
+          <MicroCard t="Por que o pH importa" v="Em pH baixo a amina existe como R₃NH⁺ (sem par eletrônico). Em pH alto demais, a tionina desprotonada (T) deixa de ser oxidante. Daí o comportamento de máximo."/>
+          <MicroCard t="Por que micela acelera" v="O SDS é aniônico: concentra os reagentes catiônicos (Th⁺, R₃NH⁺) na pseudofase. A distância entre Th* e a amina cai — o encontro fica mais provável."/>
+        </div>
+      </div>
+
+      <div className="hair-t px-6 py-4">
+        <button onClick={()=>setShowNote(s=>!s)} className="ios-btn ghost" style={{fontSize:'11.5px'}}>
+          <I.Book s={11}/> Nota de pesquisa {showNote?'▾':'▸'}
+        </button>
+        {showNote && (
+          <div className="mt-3 p-4 rounded-xl" style={{background:'rgba(125,62,179,.06)',border:'.5px solid rgba(125,62,179,.18)'}}>
+            <div className="kicker mb-1.5" style={{color:'#6429a0'}}>Magini, M. R. — Tese de Doutorado · USP</div>
+            <div className="serif text-[13px] leading-[1.65] text-ink italic">
+              A pesquisa orientadora deste capítulo investigou a polimerização do
+              MMA <b>fotoiniciada pelo corante tiazínico tionina</b> na presença de
+              co-iniciadores aminas (<b>trietilamina · TEA</b> e <b>trietanolamina ·
+              TEOA</b>), em meio homogêneo e em meio <b>micelar de dodecil sulfato
+              de sódio (SDS)</b>. A cinética foi acompanhada por dilatometria e por
+              medidas de conversão gravimétrica; os polímeros foram caracterizados
+              por viscosimetria e cromatografia de exclusão por tamanho (SEC). A
+              eficiência mostrou-se fortemente dependente do <b>pH</b> e da
+              <b> concentração de amina</b>, com comportamento de máximo, e a
+              <b> Rp em meio micelar foi significativamente maior</b> do que em meio
+              homogêneo — atribuída à compartimentalização dos reagentes na
+              pseudofase micelar. Esta simulação simplifica drasticamente o
+              mecanismo: oxigênio dissolvido, terminação por combinação e
+              desproporcionamento, transferência de cadeia e detalhes da
+              fotofísica de Th⁺ foram omitidos.
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="hair-t grid grid-cols-3 divide-x divide-[rgba(0,0,0,.08)]">
+        <ReadCell label="Velocidade de polim. · Rp" role="∝ f(R₃N) × f(TH⁺) × I × ξ"
+          value={(Rp*100).toFixed(0)} unit="u.a." accent="#7d3eb3"/>
+        <ReadCell label="Conversão (gravimétrica)" role="Δm·100/m₀"
+          value={conversion.toFixed(0)} unit="%" accent="#0a7d9d"/>
+        <div className="px-5 py-4">
+          <div className="kicker mb-1" style={{color:'#1e7a4d'}}>Massa molar (Mn · SEC)</div>
+          <div className="serif text-[24px] leading-none" style={{letterSpacing:'-.025em',color:'#1e7a4d'}}>
+            {Mn.toLocaleString('pt-BR')}<span className="text-[12px] text-muted"> g·mol⁻¹</span>
+          </div>
+          <div className="text-[11px] text-muted mt-1.5">DP médio ≈ {meanDP.toFixed(1)} · cadeias ativas: {sys.chains.length}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ROOT — App Shell
+   ═══════════════════════════════════════════════════════════ */
+function App() {
+  return (
+    <div className="min-h-screen bg-paper text-ink relative overflow-x-hidden">
+      <div aria-hidden className="pointer-events-none fixed -top-40 -left-40 w-[600px] h-[600px] rounded-full"
+        style={{background:'radial-gradient(circle,rgba(120,180,255,.18),transparent 60%)'}}/>
+      <div aria-hidden className="pointer-events-none fixed -bottom-40 -right-40 w-[700px] h-[700px] rounded-full"
+        style={{background:'radial-gradient(circle,rgba(255,150,90,.14),transparent 60%)'}}/>
+
+      <main className="relative max-w-[1280px] mx-auto px-8 py-12">
+        <header className="mb-10">
+          <div className="flex items-center justify-between">
+            <div className="chip"><I.Atom s={12}/> Molecular Mechanism Explorer</div>
+            <div className="flex items-center gap-2">
+              <span className="chip mono">v · 1.0 · 2026.1</span>
+              <span className="chip"><I.Info s={11}/> UFRJ · Macaé</span>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center gap-3 text-[11.5px] text-muted">
+            <span className="chip"><span className="dot" style={{background:'#1e7a4d'}}/> Orientação · Professora Doutora Maira Magini</span>
+            <span className="chip"><span className="dot" style={{background:'#0066cc'}}/> Autor · Alcineu Junior Silva dos Santos</span>
+          </div>
+          <h1 className="serif text-[58px] leading-[0.98] tracking-tight mt-6 max-w-3xl">
+            Reações químicas, vistas <em className="italic text-muted">por dentro</em>.
+          </h1>
+          <p className="text-[14px] text-muted mt-4 max-w-2xl leading-relaxed">
+            Um laboratório virtual em três partes. Use-o como você usaria um livro:
+            <b className="text-ink"> leia o painel ao lado de cada animação antes de arrastar a linha do tempo.</b>{" "}
+            Compare os três modelos de ácido-base — Arrhenius, Brønsted–Lowry e Lewis;
+            observe a transferência de elétrons na combustão do magnésio metálico com leitura
+            dinâmica do número de oxidação (Nox); e veja, no Capítulo III, como uma única
+            <b className="text-ink"> etapa redox seguida de uma etapa ácido-base</b> dispara a
+            fotopolimerização do MMA por par tionina/amina em meio aquoso.
+          </p>
+          <div className="glass rounded-2xl mt-6 p-5 grid grid-cols-3 gap-5 max-w-3xl">
+            <div>
+              <div className="kicker mb-1">Pré-requisito</div>
+              <div className="text-[12.5px] leading-relaxed">Você precisa apenas saber o que é um <b>átomo</b>, um <b>elétron</b> e uma <b>ligação química</b>.</div>
+            </div>
+            <div style={{borderLeft:'.5px solid rgba(0,0,0,.16)',paddingLeft:'1.25rem'}}>
+              <div className="kicker mb-1">Como ler</div>
+              <div className="text-[12.5px] leading-relaxed">As <b>esferas</b> são átomos. Os <b>pontos luminosos</b> são elétrons. Cada <b>cor</b> identifica um elemento.</div>
+            </div>
+            <div style={{borderLeft:'.5px solid rgba(0,0,0,.16)',paddingLeft:'1.25rem'}}>
+              <div className="kicker mb-1">Como interagir</div>
+              <div className="text-[12.5px] leading-relaxed">Use os <b>botões segmentados</b> para trocar de teoria e o <b>controle deslizante</b> para avançar a reação em câmera lenta.</div>
+            </div>
+          </div>
+        </header>
+
+        <div className="flex flex-col gap-10">
+          <AcidBaseExplorer/>
+          <RedoxExplorer/>
+          <PhotocatalysisExplorer/>
+        </div>
+
+        <footer className="mt-14 pt-6 hair-t flex items-center justify-between text-[11px] text-muted">
+          <div className="flex items-center gap-3">
+            <I.Atom s={12}/>
+            <span style={{letterSpacing:'.025em'}}>Química · Trabalho de Alcineu Junior Silva dos Santos</span>
+          </div>
+          <div className="mono" style={{letterSpacing:'.05em'}}>QUI-201 · v.1 · 2026.1</div>
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
